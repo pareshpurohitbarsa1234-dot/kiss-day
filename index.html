@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Kiss Day Surprise 💋</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background: linear-gradient(45deg, #ff4e50, #ff758c);
+            color: white;
+            overflow: hidden;
+        }
+
+        .container {
+            padding: 40px 20px;
+        }
+
+        h1 {
+            font-size: 28px;
+        }
+
+        input, textarea {
+            width: 85%;
+            padding: 12px;
+            margin: 10px 0;
+            border: none;
+            border-radius: 10px;
+        }
+
+        button {
+            padding: 12px 25px;
+            background: white;
+            color: #ff4e50;
+            border: none;
+            border-radius: 25px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .heart {
+            position: absolute;
+            color: pink;
+            font-size: 20px;
+            animation: fall 5s linear infinite;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-10vh); opacity: 1; }
+            100% { transform: translateY(110vh); opacity: 0; }
+        }
+
+        .message-box {
+            display: none;
+            margin-top: 60px;
+            animation: fadeIn 2s ease-in-out forwards;
+        }
+
+        @keyframes fadeIn {
+            from {opacity: 0;}
+            to {opacity: 1;}
+        }
+    </style>
+</head>
+<body>
+
+<div class="container" id="formSection">
+    <h1>💋 Create Your Kiss Day Surprise 💋</h1>
+    <input type="text" id="name" placeholder="Enter her name"><br>
+    <textarea id="message" placeholder="Write your special message"></textarea><br>
+    <button onclick="generateLink()">Generate Link</button>
+    <p id="linkOutput"></p>
+</div>
+
+<div class="container message-box" id="wishSection">
+    <h1 id="wishText"></h1>
+</div>
+
+<script>
+    function generateLink() {
+        let name = document.getElementById("name").value;
+        let message = document.getElementById("message").value;
+
+        let url = window.location.origin + window.location.pathname +
+                  "?name=" + encodeURIComponent(name) +
+                  "&msg=" + encodeURIComponent(message);
+
+        document.getElementById("linkOutput").innerHTML =
+            "<br>Share this link 💌:<br><a style='color:white' href='" + url + "'>" + url + "</a>";
+    }
+
+    function showWish() {
+        const params = new URLSearchParams(window.location.search);
+        const name = params.get("name");
+        const msg = params.get("msg");
+
+        if (name && msg) {
+            document.getElementById("formSection").style.display = "none";
+            document.getElementById("wishSection").style.display = "block";
+            document.getElementById("wishText").innerHTML =
+                "Happy Kiss Day, " + name + " 💋<br><br>" + msg;
+        }
+    }
+
+    function createHearts() {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "💖";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 5000);
+    }
+
+    setInterval(createHearts, 300);
+    showWish();
+</script>
+
+</body>
+</html>
